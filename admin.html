@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baby Havenue — Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Baby Havenue</h1>
+    <div id="loginCard" class="card">
+      <label>Password <input id="adminPass" type="password" placeholder="Enter admin password"></label>
+      <!-- Password hint removed for security. Do not store or display secrets in frontend. -->
+      <button id="loginBtn">Enter Admin</button>
+      <p id="loginMessage" class="error" role="status"></p>
+    </div>
+
+    <div id="adminArea" style="display:none">
+      <h2>Products</h2>
+      <div id="productEditor" class="card">
+        <form id="productForm">
+          <input type="hidden" id="prodId">
+          <label>Product Name <input id="prodName" required></label>
+          <label>Price (in Taka) <input id="prodPrice" type="number" required></label>
+          <label>Details <textarea id="prodDetails"></textarea></label>
+            <label>Image (jpg/png) <input id="prodImage" type="file" accept="image/*"></label>
+
+            <fieldset style="margin-top:12px;padding:12px;border-radius:8px;border:1px solid #eee">
+              <legend>Variants (up to 10)</legend>
+              <div id="variantList"></div>
+              <div style="margin-top:8px">
+                <button type="button" id="addVariant">Add Variant</button>
+                <button type="button" id="clearVariants">Clear Variants</button>
+              </div>
+            </fieldset>
+          <button type="submit">Save Product</button>
+          <button type="button" id="newProd">New</button>
+        </form>
+      </div>
+
+      <div id="productListAdmin" class="card"></div>
+
+      <h2>Orders</h2>
+      <div id="ordersList" class="card"></div>
+
+      <h2>Messages</h2>
+      <div id="messagesList" class="card"></div>
+
+      <h2>Reviews (Pending)</h2>
+      <div id="reviewsAdmin" class="card"></div>
+
+      <button id="logoutBtn" class="card">Logout</button>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

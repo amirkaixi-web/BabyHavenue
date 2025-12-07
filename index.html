@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baby Havenue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Baby Havenue</div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#order">Order</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <button id="cartButton" class="cart-button header-cart" aria-label="Open cart">
+        <span class="cart-icon">🛒</span>
+        <span id="cartCount" class="cart-badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Welcome to Baby Havenue</h1>
+      <p>Carefully chosen baby products — safe, soft, and affordable.</p>
+    </section>
+
+    <section id="products" class="products container">
+      <h2>Products</h2>
+      <div id="productList" class="product-grid"></div>
+    </section>
+
+    <section id="order" class="order container">
+      <h2>Order</h2>
+      <form id="orderForm" class="card">
+        <label>Full Name <input name="fullname" id="fullname" required></label>
+        <label>Address <input name="address" id="address" required></label>
+        <label>Phone Number <input name="phone" id="phone" required></label>
+        <label>Product Name <input name="product" id="product" readonly required></label>
+        <label>Quantity <input type="number" name="quantity" id="quantity" min="1" value="1" required></label>
+        <label>Notes <textarea name="notes" id="notes"></textarea></label>
+
+        <!-- Replace the placeholder endpoint below with your Formspree or EmailJS endpoint -->
+        <!-- Example (Formspree): fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', body: formData }) -->
+        <button type="submit" id="submitOrder">Submit Order</button>
+        <p id="orderMessage" role="status" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="reviews" class="reviews container">
+      <h2>Customer Reviews</h2>
+      <div id="reviewsList"></div>
+
+      <h3>Share your experience</h3>
+      <form id="reviewForm" class="card">
+        <label>Name <input name="rname" id="rname" required></label>
+        <label>Rating
+          <select name="rating" id="rating" required>
+            <option value="">Select</option>
+            <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+          </select>
+        </label>
+        <label>Comment <textarea name="comment" id="comment" required></textarea></label>
+        <button type="submit">Submit Review</button>
+        <p id="reviewMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="contact" class="contact container">
+      <h2>Contact</h2>
+      <form id="contactForm" class="card">
+        <label>Name <input name="cname" id="cname" required></label>
+        <label>Email <input type="email" name="cemail" id="cemail" required></label>
+        <label>Message <textarea name="cmessage" id="cmessage" required></textarea></label>
+        <!-- Replace placeholder endpoint for contact messages if desired -->
+        <button type="submit">Send Message</button>
+        <p id="contactMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-links card small">
+        <p>Email: <a href="mailto:amirhosen38@gmail.com">amirhosen38@gmail.com</a></p>
+        <p>WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/8801305260131">+8801305260131</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="year"></span> Baby Havenue</div>
+    <div class="social">
+      <a href="mailto:amirhosen38@gmail.com">Email</a> ·
+      <a target="_blank" rel="noopener" href="https://wa.me/8801305260131">WhatsApp</a>
+    </div>
+    <!-- Admin link placed at the very bottom under the brand text as requested -->
+    <div class="footer-admin"><a href="admin.html">Created by Amir</a></div>
+  </footer>
+
+  <script src="app.js"></script>
+
+  <!-- Slide-out cart panel -->
+  <div id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">0</strong></div>
+      <div class="cart-actions">
+        <button id="clearCartBtn">Clear</button>
+        <button id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
